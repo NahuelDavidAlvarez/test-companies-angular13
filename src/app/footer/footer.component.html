@@ -1,0 +1,16 @@
+<footer class="footer">
+    <div class="footer__content">
+        <p>Proyecto demostrativo Frontend en Angular 13.3</p>
+
+        <div class="footer__actions">
+            <!-- *ngIf: Ejemplo de condicional para mostrar el texto -->
+            <span *ngIf="showContact" class="footer__info">
+                nahueldaalvarez@gmail.com
+            </span>
+
+            <button class="footer__button" (click)="toggleContact()">
+                {{ showContact ? 'Ocultar' : 'Contacto' }}
+            </button>
+        </div>
+    </div>
+</footer>

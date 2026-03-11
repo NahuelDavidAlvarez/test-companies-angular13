@@ -1,0 +1,13 @@
+<nav class="navbar">
+    <div class="navbar__logo">Link<span>Test</span>Companies <span class="navbar__version">(Angular 13.3)</span></div>
+    <ul class="navbar__links">
+        <li class="navbar__item"><a href="#">Inicio</a></li>
+        <li class="navbar__item"><a href="#">Mercados</a></li>
+        <li class="navbar__item">
+            <!-- (click) event binding para lanzar la funcion-->
+            <button class="navbar__button" (click)="toggleDarkMode()">
+                {{ isDarkMode ? '☀️ Modo Claro' : '🌙 Modo Oscuro' }}
+            </button>
+        </li>
+    </ul>
+</nav>

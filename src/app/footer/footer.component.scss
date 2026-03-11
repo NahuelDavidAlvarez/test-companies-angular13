@@ -1,0 +1,60 @@
+.footer {
+    margin-top: auto;
+    padding: 0.5rem 1rem;
+    background-color: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    transition: all 0.3s ease;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+
+    &__content {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 30px;
+    }
+
+    &__info {
+        font-weight: 500;
+        color: var(--text-primary);
+        animation: slideIn 0.3s ease-out;
+    }
+
+    &__button {
+        background-color: transparent;
+        border: 1px dashed var(--text-secondary);
+        color: var(--text-secondary);
+        padding: 0.2rem 0.6rem;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: all 0.2s;
+        font-size: 0.8rem;
+
+        &:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

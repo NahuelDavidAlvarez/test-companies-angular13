@@ -1,0 +1,15 @@
+<div class="app-layout">
+  <app-navbar></app-navbar>
+
+  <main class="main-wrapper">
+    <div class="app-container">
+      <div class="stock-grid">
+        <!-- directiva ngfor para iterar sobre el array 'companies' y crea un <app-stock-card> por cada una -->
+        <app-stock-card *ngFor="let company of companies" [name]="company.name" [symbol]="company.symbol">
+        </app-stock-card>
+      </div>
+    </div>
+  </main>
+
+  <app-footer></app-footer>
+</div>

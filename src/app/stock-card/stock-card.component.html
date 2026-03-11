@@ -1,0 +1,33 @@
+<article class="stock-card">
+    <header class="stock-card__header">
+        <h2 class="stock-card__title">{{ name }} ({{ symbol }})</h2>
+    </header>
+
+    <section class="stock-card__content">
+        <div *ngIf="stockData; else noData" class="stock-card__data">
+            <p class="stock-card__price">
+                <span class="stock-card__label">Precio:</span>
+                <!-- pipe 'currency' para formatear los números y que tengan estetica de divisa es decir, USD , $ y el decimal -->
+                <span class="stock-card__value">{{ stockData['05. price'] | currency:'USD':'symbol':'1.2-2' }}</span>
+            </p>
+            <p class="stock-card__change">
+                <span class="stock-card__label">Cambio:</span>
+                <!-- un ngClass, directiva de atributo para que cambie el color segun su el precio de la accion subio o bajo -->
+                <span class="stock-card__value" [ngClass]="{
+                          'stock-card__value--positive': isPositiveChange(),
+                          'stock-card__value--negative': !isPositiveChange()
+                      }">
+                    {{ stockData['10. change percent'] }}
+                </span>
+            </p>
+        </div>
+
+        <ng-template #noData>
+            <div *ngIf="loading" class="stock-card__loading">Cargando...</div>
+            <div *ngIf="error" class="stock-card__error">{{ error }}</div>
+            <button *ngIf="!loading" class="stock-card__button" (click)="fetchStock()">
+                Ver acción
+            </button>
+        </ng-template>
+    </section>
+</article>
